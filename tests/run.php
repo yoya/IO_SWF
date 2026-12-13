@@ -1596,5 +1596,20 @@ $doActions = tagObjects(parseSWF($out)->_tags, 12);
 check('swfsetactionvariables.php', array(0, array(), 'foo', 'bar'),
       array($status, $errors, $doActions[0]->_actions[0]['Values'][0]['String'], $doActions[0]->_actions[1]['Values'][0]['String']));
 
+// Reusing the parser must give the same output as parsing the second file alone.
+$used = new IO_SWF();
+$used->parse(file_get_contents(__DIR__.'/data/abc.swf'));
+$second = file_get_contents(__DIR__.'/data/action.swf');
+$used->parse($second);
+$fresh = new IO_SWF();
+$fresh->parse($second);
+check('parse twice: second file only', $fresh->build(), $used->build());
+$editor = new IO_SWF_Editor();
+$editor->parse($second);
+$editor->setCharacterId();
+$editor->setReferenceId();
+$editor->parse($second);
+check('parse twice: editor flags', [false, false], [$editor->setCharacterIdDone, $editor->setReferenceIdDone]);
+
 echo "passed: $passed, failed: $failed".PHP_EOL;
 exit($failed ? 1 : 0);

@@ -28,6 +28,12 @@ class IO_SWF_Editor extends IO_SWF {
     var $setCharacterIdDone = false;
     var $setReferenceIdDone = false;
 
+    function parseSWF($swfdata, $opts = array()) {
+        $this->setCharacterIdDone = false;
+        $this->setReferenceIdDone = false;
+        return parent::parseSWF($swfdata, $opts);
+    }
+
     function rebuild() {
         $opts['debug'] = ! empty($opts['debug']);
         foreach ($this->_tags as &$tag) {
