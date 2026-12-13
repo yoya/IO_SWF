@@ -39,6 +39,8 @@ class IO_SWF {
         }
     }
     function parseSWF($swfdata, $opts = array()) {
+        $this->_headers = array();
+        $this->_tags = array();
         $reader = new IO_Bit();
         $reader->input($swfdata);
         $this->_swfdata  = $swfdata;
