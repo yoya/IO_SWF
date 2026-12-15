@@ -1611,5 +1611,19 @@ $editor->setReferenceId();
 $editor->parse($second);
 check('parse twice: editor flags', [false, false], [$editor->setCharacterIdDone, $editor->setReferenceIdDone]);
 
+/*
+ * action names follow the SWF spec (0x63-0x65, SWF 7 actions)
+ */
+$names = array();
+foreach (array(0x2A, 0x2B, 0x2C, 0x63, 0x64, 0x65, 0x69, 0x8F) as $c) {
+    $names[] = IO_SWF_Type_Action::getCodeName($c);
+}
+check('action names', array('Throw', 'CastOp', 'ImplementsOp', 'BitLShift', 'BitRShift', 'BitURShift', 'Extends', 'Try'), $names);
+// ActionTry keeps its payload as Data
+$try = chr(0x8F).pack('v', 8).chr(0).pack('v', 1).pack('v', 0).pack('v', 0).chr(0);
+$action = new IO_SWF_Tag_Action();
+$action->parseContent(12, $try.chr(0x07).chr(0x00));
+check('ActionTry round trip', $try.chr(0x07).chr(0x00), $action->buildContent(12));
+
 echo "passed: $passed, failed: $failed".PHP_EOL;
 exit($failed ? 1 : 0);

@@ -61,6 +61,9 @@ class IO_SWF_Type_Action implements IO_SWF_Type {
         0x27 => Array('name' => 'StartDrag', 'version' => 4),
         0x28 => Array('name' => 'EndDrag', 'version' => 4),
         0x29 => Array('name' => 'StringLess', 'version' => 4),
+        0x2A => Array('name' => 'Throw', 'version' => 7),
+        0x2B => Array('name' => 'CastOp', 'version' => 7),
+        0x2C => Array('name' => 'ImplementsOp', 'version' => 7),
         //
         0x30 => Array('name' => 'RandomNumber', 'version' => 4),
         0x31 => Array('name' => 'MBStringLength', 'version' => 4),
@@ -103,12 +106,14 @@ class IO_SWF_Type_Action implements IO_SWF_Type {
         0x60 => Array('name' => 'BitAnd', 'version' => 5),
         0x61 => Array('name' => 'BitOr', 'version' => 5),
         0x62 => Array('name' => 'BitXOr', 'version' => 5),
-        0x63 => Array('name' => 'BitShift', 'version' => 5),
-        0x64 => Array('name' => 'BitURShift', 'version' => 5),
+        0x63 => Array('name' => 'BitLShift', 'version' => 5),
+        0x64 => Array('name' => 'BitRShift', 'version' => 5),
+        0x65 => Array('name' => 'BitURShift', 'version' => 5),
 	//
         0x66 => Array('name' => 'StrictEquals', 'version' => 6),
         0x67 => Array('name' => 'Greater', 'version' => 6),
         0x68 => Array('name' => 'StringGreater', 'version' => 6),
+        0x69 => Array('name' => 'Extends', 'version' => 7),
         //
         // has Data Payload
         //
@@ -121,6 +126,7 @@ class IO_SWF_Type_Action implements IO_SWF_Type {
         0x8C => Array('name' => 'GoToLabel', 'version' => 4),
         0x8D => Array('name' => 'WaitForFrame2', 'version' => 4),
         0x8E => Array('name' => 'DefineFunction2', 'version' => 6),
+        0x8F => Array('name' => 'Try', 'version' => 7),
         //
         0x94 => Array('name' => 'With', 'version' => 5), // SWF 5
         0x96 => Array('name' => 'Push', 'version' => 4),
