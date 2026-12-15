@@ -1625,5 +1625,14 @@ $action = new IO_SWF_Tag_Action();
 $action->parseContent(12, $try.chr(0x07).chr(0x00));
 check('ActionTry round trip', $try.chr(0x07).chr(0x00), $action->buildContent(12));
 
+/*
+ * EnableTelemetry (93) has a name and round-trips as raw content
+ */
+check('tag 93 name', 'EnableTelemetry', IO_SWF_Tag::getTagInfo(93, 'name'));
+$src = swf(tag(93, pack('v', 0)), 19);
+$swf = new IO_SWF();
+$swf->parse($src);
+check('tag 93 round trip', $src, $swf->build());
+
 echo "passed: $passed, failed: $failed".PHP_EOL;
 exit($failed ? 1 : 0);

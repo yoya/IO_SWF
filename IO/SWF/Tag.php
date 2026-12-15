@@ -100,6 +100,7 @@ class IO_SWF_Tag {
         89 => array('name' => 'StartSound2', 'klass' => 'StartSound', 'kind' => 'StartSound2', 'version' => 9),
         90 => array('name' => 'DefineBitsJPEG4', 'klass' => 'Jpeg', 'kind' => 'JPEG4', 'version' => 10),
         91 => array('name' => 'DefineFont4', 'klass' => 'Font4', 'version' => 10),
+        93 => array('name' => 'EnableTelemetry', 'version' => 19),
         777 => array('name' => 'Reflex', 'version' => null), // swftools ?
         );
 
